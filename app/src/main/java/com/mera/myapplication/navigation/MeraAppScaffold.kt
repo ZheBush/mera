@@ -18,7 +18,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.feature.apps.impl.AppsScreen
+import com.feature.apps.impl.navigation.appsScreen
 import com.feature.mechanics.impl.MechanicsRoute
+import com.feature.mechanics.impl.navigation.mechanicsScreen
 import com.mera.common.navigation.MeraRoute
 import com.mera.feature.home.impl.HomeRoute
 import com.mera.common.theme.MeraCreamBackground
@@ -28,6 +30,8 @@ import com.mera.common.theme.MeraMutedText
 import com.mera.common.theme.MeraSageCard
 import com.mera.common.theme.MeraTheme
 import com.mera.feature.analytics.impl.AnalyticsScreen
+import com.mera.feature.analytics.impl.navigation.analyticsScreen
+import com.mera.feature.home.impl.navigation.homeScreen
 
 @Composable
 fun MeraAppScaffold(
@@ -84,21 +88,13 @@ fun MeraAppScaffold(
                 startDestination = MeraRoute.Home.route,
                 modifier = Modifier.padding(innerPadding)
             ) {
-                composable(MeraRoute.Home.route) {
-                    HomeRoute(
-                        onOpenMethodsInfo = onOpenMethodsInfo,
-                        onOpenFaq = onOpenFaq
-                    )
-                }
-                composable(MeraRoute.Mechanics.route) {
-                    MechanicsRoute()
-                }
-                composable(MeraRoute.Apps.route) {
-                    AppsScreen()
-                }
-                composable(MeraRoute.Analytics.route) {
-                    AnalyticsScreen()
-                }
+                homeScreen(
+                    onOpenMethodsInfo = onOpenMethodsInfo,
+                    onOpenFaq = onOpenFaq
+                )
+                mechanicsScreen()
+                appsScreen()
+                analyticsScreen()
             }
         }
     }

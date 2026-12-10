@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.feature.apps.impl"
+    namespace = "com.feature.apps.api"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1
@@ -40,7 +40,9 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.runtime)
     implementation(libs.material)
+    api(libs.androidx.navigation.compose)
     implementation(libs.hilt.android)
+    implementation(libs.hilt.navigation.compose)
     ksp(libs.hilt.compiler)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
