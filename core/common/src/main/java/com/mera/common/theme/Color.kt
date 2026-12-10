@@ -1,4 +1,4 @@
-package com.mera.myapplication.ui.theme
+package com.mera.common.theme
 
 import androidx.compose.ui.graphics.Color
 

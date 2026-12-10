@@ -9,7 +9,9 @@ import android.view.WindowManager
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import com.mera.common.InterceptorPrefs
 import com.mera.domain.controller.InterceptorController
+import com.mera.feature.interceptor.InterceptorScreen
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -57,6 +59,7 @@ class InterceptorControllerImpl @Inject constructor(
                         dismiss()
                     },
                     onAllowClick = {
+                        InterceptorPrefs.allowOnce(targetPackage)
                         dismiss()
                     }
                 )

@@ -40,4 +40,12 @@ class AppConfigRepositoryImpl @Inject constructor() : AppConfigRepository {
             configs.values.filter { it.isSelected }
         }
     }
+
+    override fun updateMechanics(
+        interceptorEnabled: Boolean,
+        timerEnabled: Boolean,
+        grayscaleEnabled: Boolean
+    ) {
+        TODO("Not yet implemented")
+    }
 }
