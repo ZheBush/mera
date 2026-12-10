@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.pp.myapplication"
+    namespace = "com.mera.myapplication"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1
@@ -14,7 +14,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.pp.myapplication"
+        applicationId = "com.mera.myapplication"
         minSdk = 29
         targetSdk = 36
         versionCode = 1
@@ -51,6 +51,7 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     testImplementation(libs.junit)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

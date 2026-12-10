@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.pp.common"
+    namespace = "com.mera.common"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1

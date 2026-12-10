@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.pp.database"
+    namespace = "com.mera.database"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1

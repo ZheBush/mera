@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.pp.feature.interceptor.impl"
+    namespace = "com.mera.feature.interceptor.impl"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1

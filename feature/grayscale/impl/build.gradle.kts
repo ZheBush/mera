@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.pp.feature.grayscale.impl"
+    namespace = "com.mera.feature.grayscale.impl"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1

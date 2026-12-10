@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.pp.accessibility"
+    namespace = "com.mera.accessibility"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1

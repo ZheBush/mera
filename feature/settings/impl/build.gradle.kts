@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.pp.feature.settings.impl"
+    namespace = "com.mera.feature.settings.impl"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1

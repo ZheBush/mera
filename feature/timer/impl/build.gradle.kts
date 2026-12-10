@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.pp.impl"
+    namespace = "com.mera.impl"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1

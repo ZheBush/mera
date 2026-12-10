@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.pp.feature.analytics.impl"
+    namespace = "com.mera.feature.analytics.impl"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1
