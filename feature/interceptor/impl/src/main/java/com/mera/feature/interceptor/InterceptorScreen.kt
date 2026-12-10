@@ -1,5 +1,8 @@
 package com.mera.feature.interceptor
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -66,7 +69,12 @@ fun InterceptorScreen(
         onAllowClick()
     }
 
-    val progress = remainingSeconds.toFloat() / safeTotal.toFloat()
+    val targetProgress = remainingSeconds.toFloat() / safeTotal.toFloat()
+    val progress by animateFloatAsState(
+        targetValue = targetProgress,
+        animationSpec = tween(durationMillis = 1000, easing = LinearEasing),
+        label = "interceptorProgress"
+    )
 
     Column(
         modifier = Modifier
