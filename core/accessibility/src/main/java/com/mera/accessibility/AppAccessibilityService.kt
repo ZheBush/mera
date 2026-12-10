@@ -5,6 +5,7 @@ import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import com.mera.common.InterceptorPrefs
 import com.mera.database.AppStateRepository
+import com.mera.domain.controller.InterceptorController
 import com.mera.domain.usecase.HandleAppExitUseCase
 import com.mera.domain.usecase.HandleAppLaunchUseCase
 import com.mera.domain.usecase.grayscale.SetGrayscaleUseCase
@@ -33,6 +34,7 @@ class AppAccessibilityService : AccessibilityService() {
     @Inject lateinit var startTimerUseCase: StartTimerUseCase
     @Inject lateinit var stopTimerUseCase: StopTimerUseCase
     @Inject lateinit var setGrayscaleUseCase: SetGrayscaleUseCase
+    @Inject lateinit var interceptorController: InterceptorController
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var currentPackage: String? = null
@@ -48,6 +50,11 @@ class AppAccessibilityService : AccessibilityService() {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+
+        serviceScope.launch(Dispatchers.Main.immediate) {
+            interceptorController.warmUp()
+        }
+
         serviceScope.launch {
             appStateRepository.observeIsEnabled()
                 .distinctUntilChanged()

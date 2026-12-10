@@ -7,14 +7,20 @@ import android.provider.Settings
 import android.util.Log
 import android.view.Gravity
 import android.view.WindowManager
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.mera.common.InterceptorPrefs
+import com.mera.common.theme.MeraTheme
 import com.mera.domain.controller.InterceptorController
 import com.mera.domain.usecase.interceptor.OnInterceptorPassedUseCase
 import com.mera.feature.interceptor.InterceptorScreen
-import com.mera.feature.interceptor.di.module.InterceptorModule.ApplicationScope
+import com.mera.feature.interceptor.impl.OverlayLifecycleOwner
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -24,82 +30,135 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
 
+private class InterceptorOverlayState {
+    var isVisible by mutableStateOf(false)
+    var targetPackage by mutableStateOf("")
+    var triggerKey by mutableIntStateOf(0)
+}
+
 @Singleton
 class InterceptorControllerImpl @Inject constructor(
     @ApplicationContext private val context: Context,
-    @ApplicationScope private val controllerScope: CoroutineScope,
     private val onInterceptorPassedUseCase: OnInterceptorPassedUseCase
-): InterceptorController {
+) : InterceptorController {
 
-    private val windowManager = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
-    private var overlayView: ComposeView? = null
-    private var overlayLifecycleOwner: OverlayLifecycleOwner? = null
+    private val windowManager =
+        context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
 
-    override fun show(targetPackage: String) {
-        if (!Settings.canDrawOverlays(context)) return
-        if (overlayView != null) return
+    private val exceptionHandler = CoroutineExceptionHandler { _, throwable ->
+        Log.e(TAG, "Error in controllerScope", throwable)
+    }
 
-        val lifecycleOwner = OverlayLifecycleOwner().apply {
+    private val controllerScope = CoroutineScope(
+        SupervisorJob() + Dispatchers.Main.immediate + exceptionHandler
+    )
+
+    private val overlayState = InterceptorOverlayState()
+    private var lifecycleOwner: OverlayLifecycleOwner? = null
+    private var composeView: ComposeView? = null
+    private var isAttached = false
+
+    private val layoutParams = WindowManager.LayoutParams(
+        WindowManager.LayoutParams.MATCH_PARENT,
+        WindowManager.LayoutParams.MATCH_PARENT,
+        WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+        WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                WindowManager.LayoutParams.FLAG_DIM_BEHIND,
+        PixelFormat.TRANSLUCENT
+    ).apply {
+        gravity = Gravity.CENTER
+        dimAmount = 0.75f
+    }
+
+    init {
+        ContextCompat.getMainExecutor(context).execute {
+            warmUp()
+        }
+    }
+
+    override fun warmUp() {
+        if (composeView != null && lifecycleOwner != null) return
+
+        val owner = OverlayLifecycleOwner().apply {
             onCreate()
             onStart()
             onResume()
         }
 
-        val layoutParams = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
-                    WindowManager.LayoutParams.FLAG_DIM_BEHIND,
-            PixelFormat.TRANSLUCENT
-        ).apply {
-            gravity = Gravity.CENTER
-            dimAmount = 0.75f
-        }
-
-        val composeView = ComposeView(context).apply {
-            setViewTreeLifecycleOwner(lifecycleOwner)
-            setViewTreeSavedStateRegistryOwner(lifecycleOwner)
+        val view = ComposeView(context).apply {
+            setViewTreeLifecycleOwner(owner)
+            setViewTreeSavedStateRegistryOwner(owner)
             setContent {
-                InterceptorScreen(
-                    appName = targetPackage,
-                    onCancelClick = {
-                        goHome()
-                        dismiss()
-                    },
-                    onAllowClick = {
-                        InterceptorPrefs.allowOnce(targetPackage)
-                        dismiss()
-                        controllerScope.launch {
-                            onInterceptorPassedUseCase(targetPackage)
-                        }
+                MeraTheme {
+                    val currentPkg = overlayState.targetPackage
+                    val key = overlayState.triggerKey
+                    if (overlayState.isVisible && currentPkg.isNotEmpty()) {
+                        InterceptorScreen(
+                            appName = currentPkg,
+                            triggerKey = key,
+                            onCancelClick = {
+                                dismiss()
+                                goHome()
+                            },
+                            onAllowClick = {
+                                InterceptorPrefs.allowOnce(currentPkg)
+                                dismiss()
+                                controllerScope.launch {
+                                    onInterceptorPassedUseCase(currentPkg)
+                                }
+                            }
+                        )
                     }
-                )
+                }
             }
         }
 
-        overlayLifecycleOwner = lifecycleOwner
-        overlayView = composeView
+        lifecycleOwner = owner
+        composeView = view
+    }
 
-        runCatching {
-            windowManager.addView(composeView, layoutParams)
-        }.onFailure {
-            dismiss()
+    override fun show(targetPackage: String) {
+        if (!Settings.canDrawOverlays(context)) return
+        if (targetPackage.isBlank()) return
+
+        warmUp()
+        val view = composeView ?: return
+
+        overlayState.targetPackage = targetPackage
+        overlayState.triggerKey++
+        overlayState.isVisible = true
+
+        if (!isAttached) {
+            runCatching {
+                windowManager.addView(view, layoutParams)
+                isAttached = true
+            }.onFailure { error ->
+                Log.e(TAG, "Failed to add overlay view", error)
+                overlayState.isVisible = false
+                isAttached = false
+            }
         }
     }
 
     override fun dismiss() {
-        val view = overlayView ?: return
-        overlayView = null
+        overlayState.isVisible = false
 
+        val view = composeView ?: return
+        if (!isAttached) return
+
+        isAttached = false
         runCatching {
             windowManager.removeViewImmediate(view)
         }.onFailure {
             runCatching { windowManager.removeView(view) }
         }
+    }
 
-        overlayLifecycleOwner?.destroy()
-        overlayLifecycleOwner = null
+    fun release() {
+        dismiss()
+        lifecycleOwner?.destroy()
+        lifecycleOwner = null
+        composeView = null
     }
 
     private fun goHome() {
@@ -108,5 +167,9 @@ class InterceptorControllerImpl @Inject constructor(
             flags = Intent.FLAG_ACTIVITY_NEW_TASK
         }
         context.startActivity(homeIntent)
+    }
+
+    companion object {
+        private const val TAG = "InterceptorController"
     }
 }

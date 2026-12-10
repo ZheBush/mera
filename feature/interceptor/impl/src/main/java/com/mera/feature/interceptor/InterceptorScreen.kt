@@ -47,17 +47,20 @@ import kotlin.time.Duration.Companion.milliseconds
 @Composable
 fun InterceptorScreen(
     appName: String,
+    triggerKey: Int = 0,
     totalSeconds: Int = 10,
     onCancelClick: () -> Unit,
     onAllowClick: () -> Unit
 ) {
     val safeTotal = totalSeconds.coerceAtLeast(1)
-    var remainingSeconds by remember(appName, safeTotal) { mutableIntStateOf(safeTotal) }
+    var remainingSeconds by remember(appName, safeTotal, triggerKey) {
+        mutableIntStateOf(safeTotal)
+    }
 
-    LaunchedEffect(appName, safeTotal) {
+    LaunchedEffect(appName, safeTotal, triggerKey) {
         remainingSeconds = safeTotal
         while (remainingSeconds > 0) {
-            delay(1_000L.milliseconds)
+            delay(1_000L)
             remainingSeconds--
         }
         onAllowClick()
