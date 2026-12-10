@@ -203,7 +203,7 @@ fun HomeScreen(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Text(
-                    text = "Вопрос первый?\nОтвет на первый вопрос.",
+                    text = "Какие данные собираются приложением?\nСервис не собирает никаких данных о происходящем на экране. Приложение лишь отслеживает открываемые вами приложения",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MeraMutedText
                 )

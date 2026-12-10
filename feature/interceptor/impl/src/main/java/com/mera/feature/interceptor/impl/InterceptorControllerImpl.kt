@@ -57,6 +57,7 @@ class InterceptorControllerImpl @Inject constructor(
     private var lifecycleOwner: OverlayLifecycleOwner? = null
     private var composeView: ComposeView? = null
     private var isAttached = false
+    private var isDismissing = false
 
     private val layoutParams = WindowManager.LayoutParams(
         WindowManager.LayoutParams.MATCH_PARENT,
@@ -124,6 +125,7 @@ class InterceptorControllerImpl @Inject constructor(
         warmUp()
         val view = composeView ?: return
 
+        isDismissing = false
         overlayState.targetPackage = targetPackage
         overlayState.triggerKey++
         overlayState.isVisible = true
@@ -136,6 +138,7 @@ class InterceptorControllerImpl @Inject constructor(
                 Log.e(TAG, "Failed to add overlay view", error)
                 overlayState.isVisible = false
                 isAttached = false
+                isDismissing = false
             }
         }
     }
@@ -143,32 +146,37 @@ class InterceptorControllerImpl @Inject constructor(
     override fun dismiss() {
         overlayState.isVisible = false
 
-        val view = composeView ?: return
-        if (!isAttached) return
+        val view = composeView ?: run {
+            isDismissing = false
+            return
+        }
+        if (!isAttached) {
+            isDismissing = false
+            return
+        }
 
         isAttached = false
         runCatching {
             windowManager.removeViewImmediate(view)
         }.onFailure {
             runCatching { windowManager.removeView(view) }
+        }.also {
+            isDismissing = false
         }
-    }
-
-    fun release() {
-        dismiss()
-        lifecycleOwner?.destroy()
-        lifecycleOwner = null
-        composeView = null
     }
 
     private fun goHome() {
         val homeIntent = Intent(Intent.ACTION_MAIN).apply {
             addCategory(Intent.CATEGORY_HOME)
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED
         }
-        context.startActivity(homeIntent)
+        runCatching {
+            context.startActivity(homeIntent)
+        }.onFailure { error ->
+            Log.e(TAG, "Failed to start home intent", error)
+        }
     }
-
     companion object {
         private const val TAG = "InterceptorController"
     }

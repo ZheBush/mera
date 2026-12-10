@@ -1,5 +1,6 @@
 package com.mera.feature.interceptor
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -45,6 +46,7 @@ import com.mera.common.theme.MeraOutline
 import com.mera.common.theme.MeraSageCard
 import com.mera.common.theme.MeraWhiteCard
 import kotlinx.coroutines.delay
+import kotlin.math.ceil
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
@@ -56,25 +58,21 @@ fun InterceptorScreen(
     onAllowClick: () -> Unit
 ) {
     val safeTotal = totalSeconds.coerceAtLeast(1)
-    var remainingSeconds by remember(appName, safeTotal, triggerKey) {
-        mutableIntStateOf(safeTotal)
-    }
+    val progress = remember(appName, safeTotal, triggerKey) { Animatable(1f) }
 
     LaunchedEffect(appName, safeTotal, triggerKey) {
-        remainingSeconds = safeTotal
-        while (remainingSeconds > 0) {
-            delay(1_000L)
-            remainingSeconds--
-        }
+        progress.snapTo(1f)
+        progress.animateTo(
+            targetValue = 0f,
+            animationSpec = tween(
+                durationMillis = safeTotal * 1000,
+                easing = LinearEasing
+            )
+        )
         onAllowClick()
     }
 
-    val targetProgress = remainingSeconds.toFloat() / safeTotal.toFloat()
-    val progress by animateFloatAsState(
-        targetValue = targetProgress,
-        animationSpec = tween(durationMillis = 1000, easing = LinearEasing),
-        label = "interceptorProgress"
-    )
+    val remainingSeconds = ceil(progress.value * safeTotal).toInt().coerceAtLeast(0)
 
     Column(
         modifier = Modifier
@@ -149,7 +147,7 @@ fun InterceptorScreen(
             modifier = Modifier.size(196.dp)
         ) {
             CircularProgressIndicator(
-                progress = { progress },
+                progress = { progress.value },
                 modifier = Modifier.fillMaxSize(),
                 color = MeraForestGreen,
                 trackColor = MeraOutline,
