@@ -48,8 +48,8 @@ import kotlin.time.Duration.Companion.milliseconds
 fun InterceptorScreen(
     appName: String,
     totalSeconds: Int = 10,
-    onCancelOpen: () -> Unit,
-    onAllowOpen: () -> Unit
+    onCancelClick: () -> Unit,
+    onAllowClick: () -> Unit
 ) {
     val safeTotal = totalSeconds.coerceAtLeast(1)
     var remainingSeconds by remember(appName, safeTotal) { mutableIntStateOf(safeTotal) }
@@ -60,7 +60,7 @@ fun InterceptorScreen(
             delay(1_000L.milliseconds)
             remainingSeconds--
         }
-        onAllowOpen()
+        onAllowClick()
     }
 
     val progress = remainingSeconds.toFloat() / safeTotal.toFloat()
@@ -162,7 +162,7 @@ fun InterceptorScreen(
         Spacer(modifier = Modifier.height(40.dp))
 
         Button(
-            onClick = onCancelOpen,
+            onClick = onCancelClick,
             shape = RoundedCornerShape(28.dp),
             contentPadding = PaddingValues(vertical = 16.dp),
             colors = ButtonDefaults.buttonColors(

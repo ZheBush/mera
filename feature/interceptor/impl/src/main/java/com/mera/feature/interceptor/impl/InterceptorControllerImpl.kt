@@ -52,8 +52,8 @@ class InterceptorControllerImpl @Inject constructor(
             setViewTreeLifecycleOwner(lifecycleOwner)
             setViewTreeSavedStateRegistryOwner(lifecycleOwner)
             setContent {
-                InterceptorOverlayContent(
-                    targetPackage = targetPackage,
+                InterceptorScreen(
+                    appName = targetPackage,
                     onCancelClick = {
                         goHome()
                         dismiss()
