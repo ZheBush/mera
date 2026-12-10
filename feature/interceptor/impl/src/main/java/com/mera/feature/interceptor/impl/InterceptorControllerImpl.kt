@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.PixelFormat
 import android.provider.Settings
+import android.util.Log
 import android.view.Gravity
 import android.view.WindowManager
 import androidx.compose.ui.platform.ComposeView
@@ -11,18 +12,26 @@ import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.mera.common.InterceptorPrefs
 import com.mera.domain.controller.InterceptorController
+import com.mera.domain.usecase.interceptor.OnInterceptorPassedUseCase
 import com.mera.feature.interceptor.InterceptorScreen
+import com.mera.feature.interceptor.di.module.InterceptorModule.ApplicationScope
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
 class InterceptorControllerImpl @Inject constructor(
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    @ApplicationScope private val controllerScope: CoroutineScope,
+    private val onInterceptorPassedUseCase: OnInterceptorPassedUseCase
 ): InterceptorController {
-    private val windowManager =
-        context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
 
+    private val windowManager = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
     private var overlayView: ComposeView? = null
     private var overlayLifecycleOwner: OverlayLifecycleOwner? = null
 
@@ -61,6 +70,9 @@ class InterceptorControllerImpl @Inject constructor(
                     onAllowClick = {
                         InterceptorPrefs.allowOnce(targetPackage)
                         dismiss()
+                        controllerScope.launch {
+                            onInterceptorPassedUseCase(targetPackage)
+                        }
                     }
                 )
             }

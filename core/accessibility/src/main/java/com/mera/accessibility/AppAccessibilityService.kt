@@ -89,18 +89,17 @@ class AppAccessibilityService : AccessibilityService() {
 
                     val actions = handleAppLaunchUseCase(packageName)
                     if (actions != null) {
-                        if (actions.shouldShowInterceptor && !InterceptorPrefs.isBypassed(packageName)) {
+                        val willShowInterceptor = actions.shouldShowInterceptor && !InterceptorPrefs.isBypassed(packageName)
+                        if (willShowInterceptor) {
                             activeInterceptedPackage = packageName
                             withContext(Dispatchers.Main) {
                                 showInterceptorUseCase(packageName)
                             }
+                        } else if (actions.shouldEnableGrayscale) {
+                            setGrayscaleUseCase(true)
                         }
                         if (actions.shouldTimer) {
                             startTimerUseCase(packageName)
-                        }
-                        if (actions.shouldEnableGrayscale) {
-                            Log.d("GrayscaleController", "enabled")
-                            setGrayscaleUseCase(true)
                         }
                     }
                 }
