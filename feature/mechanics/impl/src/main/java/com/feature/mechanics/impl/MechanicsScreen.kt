@@ -85,44 +85,6 @@ fun MechanicsScreen(
             subtitle = "Время показывается в шторке уведомлений.",
             checked = state.config.isTimerEnabled,
             onCheckedChange = onToggleStopwatch,
-            footer = {
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = MeraSageCard.copy(alpha = 0.75f),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Info, // TODO(change icon)
-                            contentDescription = null,
-                            tint = MeraForestGreen,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "Мера · сейчас",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MeraMutedText
-                            )
-                            Text(
-                                text = state.activeStopwatchLabel,
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MeraDarkText
-                            )
-                        }
-                        Icon(
-                            imageVector = Icons.Outlined.KeyboardArrowDown,
-                            contentDescription = null,
-                            tint = MeraMutedText
-                        )
-                    }
-                }
-            }
         )
 
         MechanicCard(

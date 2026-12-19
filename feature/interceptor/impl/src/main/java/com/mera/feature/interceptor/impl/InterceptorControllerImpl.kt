@@ -24,6 +24,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -53,6 +54,7 @@ class InterceptorControllerImpl @Inject constructor(
     private var composeView: ComposeView? = null
     private var isAttached = false
     private var isDismissing = false
+    private var showJob: Job? = null
 
     private val layoutParams = WindowManager.LayoutParams(
         WindowManager.LayoutParams.MATCH_PARENT,
@@ -66,6 +68,7 @@ class InterceptorControllerImpl @Inject constructor(
         dimAmount = 0.75f
     }
 
+    @Volatile
     private var currentMechanicsConfig = MechanicsConfig()
 
     init {
@@ -93,11 +96,12 @@ class InterceptorControllerImpl @Inject constructor(
                 MeraTheme {
                     val currentPkg = overlayState.targetPackage
                     val key = overlayState.triggerKey
+                    val duration = overlayState.interceptorDuration
                     if (overlayState.isVisible && currentPkg.isNotEmpty()) {
                         InterceptorScreen(
                             appName = currentPkg,
                             triggerKey = key,
-                            totalSeconds = overlayState.interceptorDuration,
+                            totalSeconds = duration,
                             onCancelClick = {
                                 dismiss()
                                 goHome()
@@ -126,26 +130,40 @@ class InterceptorControllerImpl @Inject constructor(
         warmUp()
         val view = composeView ?: return
 
-        isDismissing = false
-        overlayState.targetPackage = targetPackage
-        overlayState.interceptorDuration = currentMechanicsConfig.interceptorDuration
-        overlayState.triggerKey++
-        overlayState.isVisible = true
+        showJob?.cancel()
+        showJob = controllerScope.launch {
+            val freshConfig = runCatching {
+                mechanicsConfigRepository.observeConfig()
+            }.getOrElse { error ->
+                Log.e(TAG, "Failed to read mechanics config, using cached", error)
+                currentMechanicsConfig
+            }
+            currentMechanicsConfig = freshConfig
 
-        if (!isAttached) {
-            runCatching {
-                windowManager.addView(view, layoutParams)
-                isAttached = true
-            }.onFailure { error ->
-                Log.e(TAG, "Failed to add overlay view", error)
-                overlayState.isVisible = false
-                isAttached = false
-                isDismissing = false
+            if (isDismissing) return@launch
+
+            overlayState.targetPackage = targetPackage
+            overlayState.interceptorDuration = freshConfig.interceptorDuration.coerceIn(3, 60)
+            overlayState.triggerKey++
+            overlayState.isVisible = true
+
+            if (!isAttached) {
+                runCatching {
+                    windowManager.addView(view, layoutParams)
+                    isAttached = true
+                }.onFailure { error ->
+                    Log.e(TAG, "Failed to add overlay view", error)
+                    overlayState.isVisible = false
+                    isAttached = false
+                    isDismissing = false
+                }
             }
         }
     }
 
     override fun dismiss() {
+        showJob?.cancel()
+        isDismissing = true
         overlayState.isVisible = false
 
         val view = composeView ?: run {
@@ -179,6 +197,7 @@ class InterceptorControllerImpl @Inject constructor(
             Log.e(TAG, "Failed to start home intent", error)
         }
     }
+
     companion object {
         private const val TAG = "InterceptorController"
     }
