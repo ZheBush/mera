@@ -1,6 +1,6 @@
 package com.mera.domain.usecase
 
-import com.mera.database.SessionManagerRepository
+import com.mera.database.repository.SessionManagerRepository
 import javax.inject.Inject
 
 class HandleAppExitUseCase @Inject constructor(

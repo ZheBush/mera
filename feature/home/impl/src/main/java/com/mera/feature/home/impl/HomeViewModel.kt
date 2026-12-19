@@ -2,8 +2,8 @@ package com.mera.feature.home.impl
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mera.database.AppConfigRepository
-import com.mera.database.AppStateRepository
+import com.mera.database.repository.AppConfigRepository
+import com.mera.database.repository.AppStateRepository
 import com.mera.feature.home.api.HomeUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted

@@ -17,7 +17,7 @@ fun MechanicsRoute(
         onChangePauseDuration = viewModel::changePauseDuration,
         onToggleStopwatch = viewModel::setStopwatchEnabled,
         onToggleGrayscale = viewModel::setGrayscaleEnabled,
-        onToggleFeedPause = viewModel::setFeedPauseEnabled,
-        onChangeVideosBetweenPauses = viewModel::changeVideosBetweenPauses
+        onToggleFeedPause = {},
+        onChangeVideosBetweenPauses = {}
     )
 }

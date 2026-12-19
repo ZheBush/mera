@@ -49,5 +49,7 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     implementation(project(":core:common"))
     implementation(project(":core:domain"))
+    implementation(project(":core:model"))
+    implementation(project(":core:database"))
     implementation(project(":feature:interceptor:api"))
 }

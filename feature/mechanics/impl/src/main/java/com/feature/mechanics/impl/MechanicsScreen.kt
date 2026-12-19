@@ -67,12 +67,12 @@ fun MechanicsScreen(
             icon = Icons.Outlined.Info, // TODO(change icon)
             title = "Пауза перед открытием",
             subtitle = "Перед входом появляется пауза и кнопка «Отменить».",
-            checked = state.pauseBeforeOpenEnabled,
+            checked = state.config.isInterceptorEnabled,
             onCheckedChange = onTogglePauseBeforeOpen,
             footer = {
                 StepperRow(
                     label = "Длительность паузы",
-                    valueText = "${state.pauseDurationSeconds} сек",
+                    valueText = "${state.config.interceptorDuration} сек",
                     onDecrement = { onChangePauseDuration(-1) },
                     onIncrement = { onChangePauseDuration(1) }
                 )
@@ -83,7 +83,7 @@ fun MechanicsScreen(
             icon = Icons.Outlined.Info, // TODO(change icon)
             title = "Секундомер",
             subtitle = "Время показывается в шторке уведомлений.",
-            checked = state.stopwatchEnabled,
+            checked = state.config.isTimerEnabled,
             onCheckedChange = onToggleStopwatch,
             footer = {
                 Surface(
@@ -129,7 +129,7 @@ fun MechanicsScreen(
             icon = Icons.Outlined.Info, // TODO(change icon)
             title = "Чёрно-белый режим",
             subtitle = "Приложение показывается без цвета.",
-            checked = state.grayscaleEnabled,
+            checked = state.config.isGrayscaleEnabled,
             onCheckedChange = onToggleGrayscale
         )
 
@@ -137,12 +137,12 @@ fun MechanicsScreen(
             icon = Icons.Outlined.Info, // TODO(change icon)
             title = "Пауза в ленте",
             subtitle = "После коротких видео лента ждёт вашего решения.",
-            checked = state.feedPauseEnabled,
+            checked = false,
             onCheckedChange = onToggleFeedPause,
             footer = {
                 StepperRow(
                     label = "Видео между паузами",
-                    valueText = "${state.videosBetweenPauses} видео",
+                    valueText = "Функция находится в разработке",
                     onDecrement = { onChangeVideosBetweenPauses(-1) },
                     onIncrement = { onChangeVideosBetweenPauses(1) }
                 )

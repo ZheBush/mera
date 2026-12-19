@@ -1,6 +1,6 @@
 package com.mera.database.impl
 
-import com.mera.database.SessionManagerRepository
+import com.mera.database.repository.SessionManagerRepository
 import com.mera.model.AppSession
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock

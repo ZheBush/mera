@@ -7,20 +7,19 @@ import android.provider.Settings
 import android.util.Log
 import android.view.Gravity
 import android.view.WindowManager
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.mera.common.InterceptorPrefs
 import com.mera.common.theme.MeraTheme
+import com.mera.database.repository.AppConfigRepository
+import com.mera.database.repository.MechanicsConfigRepository
 import com.mera.domain.controller.InterceptorController
 import com.mera.domain.usecase.interceptor.OnInterceptorPassedUseCase
 import com.mera.feature.interceptor.InterceptorScreen
-import com.mera.feature.interceptor.impl.OverlayLifecycleOwner
+import com.mera.feature.interceptor.api.InterceptorState
+import com.mera.model.MechanicsConfig
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -30,16 +29,12 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
 
-private class InterceptorOverlayState {
-    var isVisible by mutableStateOf(false)
-    var targetPackage by mutableStateOf("")
-    var triggerKey by mutableIntStateOf(0)
-}
-
 @Singleton
 class InterceptorControllerImpl @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val onInterceptorPassedUseCase: OnInterceptorPassedUseCase
+    private val onInterceptorPassedUseCase: OnInterceptorPassedUseCase,
+    private val appConfigRepository: AppConfigRepository,
+    private val mechanicsConfigRepository: MechanicsConfigRepository
 ) : InterceptorController {
 
     private val windowManager =
@@ -53,7 +48,7 @@ class InterceptorControllerImpl @Inject constructor(
         SupervisorJob() + Dispatchers.Main.immediate + exceptionHandler
     )
 
-    private val overlayState = InterceptorOverlayState()
+    private val overlayState = InterceptorState()
     private var lifecycleOwner: OverlayLifecycleOwner? = null
     private var composeView: ComposeView? = null
     private var isAttached = false
@@ -71,7 +66,12 @@ class InterceptorControllerImpl @Inject constructor(
         dimAmount = 0.75f
     }
 
+    private var currentMechanicsConfig = MechanicsConfig()
+
     init {
+        controllerScope.launch {
+            currentMechanicsConfig = mechanicsConfigRepository.observeConfig()
+        }
         ContextCompat.getMainExecutor(context).execute {
             warmUp()
         }
@@ -97,6 +97,7 @@ class InterceptorControllerImpl @Inject constructor(
                         InterceptorScreen(
                             appName = currentPkg,
                             triggerKey = key,
+                            totalSeconds = overlayState.interceptorDuration,
                             onCancelClick = {
                                 dismiss()
                                 goHome()
@@ -127,6 +128,7 @@ class InterceptorControllerImpl @Inject constructor(
 
         isDismissing = false
         overlayState.targetPackage = targetPackage
+        overlayState.interceptorDuration = currentMechanicsConfig.interceptorDuration
         overlayState.triggerKey++
         overlayState.isVisible = true
 

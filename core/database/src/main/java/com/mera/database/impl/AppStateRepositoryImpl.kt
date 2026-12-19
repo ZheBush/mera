@@ -1,6 +1,6 @@
 package com.mera.database.impl
 
-import com.mera.database.AppStateRepository
+import com.mera.database.repository.AppStateRepository
 import com.mera.database.dao.AppStateDao
 import com.mera.database.entity.AppStateEntity
 import kotlinx.coroutines.flow.Flow

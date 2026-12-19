@@ -1,4 +1,4 @@
-package com.mera.database
+package com.mera.database.repository
 
 import com.mera.model.AppSession
 
