@@ -1,5 +1,8 @@
 package com.mera.feature.home.impl
 
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -19,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -29,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -44,7 +49,9 @@ fun HomeScreen(
     monitoredAppsCount: Int,
     onToggleEnabled: (Boolean) -> Unit,
     onOpenMethodsInfo: () -> Unit,
-    onOpenFaq: () -> Unit
+    onOpenAccessibilitySettings: () -> Unit,
+    onOpenOverlaySettings: () -> Unit,
+    onOpenAppDetailsSettings: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -146,6 +153,63 @@ fun HomeScreen(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
+                        text = "Выдайте права:",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MeraDarkText
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(6.dp))
+
+                OutlinedButton(
+                    onClick = onOpenAccessibilitySettings,
+                    shape = RoundedCornerShape(24.dp),
+                    border = BorderStroke(1.dp, MeraForestGreen.copy(alpha = 0.45f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Включить Accessibility Service")
+                }
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                OutlinedButton(
+                    onClick = onOpenOverlaySettings,
+                    shape = RoundedCornerShape(24.dp),
+                    border = BorderStroke(1.dp, MeraForestGreen.copy(alpha = 0.45f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Разрешить оверлеи (Экран отмены)")
+                }
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                OutlinedButton(
+                    onClick = onOpenAppDetailsSettings,
+                    shape = RoundedCornerShape(24.dp),
+                    border = BorderStroke(1.dp, MeraForestGreen.copy(alpha = 0.45f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Настройки уведомлений и батареи")
+                }
+            }
+        }
+
+        Surface(
+            shape = RoundedCornerShape(24.dp),
+            color = MeraSageCard,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(modifier = Modifier.padding(20.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Outlined.Info,
+                        contentDescription = null,
+                        tint = MeraDarkText,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
                         text = "Важно",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
@@ -171,64 +235,6 @@ fun HomeScreen(
                 ) {
                     Text(
                         text = "Подробнее о методах",
-                        color = MeraDarkText,
-                        fontWeight = FontWeight.Medium
-                    )
-                }
-            }
-        }
-
-        Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = MeraSageCard,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(modifier = Modifier.padding(20.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Outlined.Info,
-                        contentDescription = null,
-                        tint = MeraDarkText,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = "FAQ",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MeraDarkText
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                Text(
-                    text = "Какие данные собираются приложением?\nСервис не собирает никаких данных о происходящем на экране. Приложение лишь отслеживает открываемые вами приложения",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MeraMutedText
-                )
-
-                HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 10.dp),
-                    color = MeraForestGreen.copy(alpha = 0.12f)
-                )
-
-                Text(
-                    text = "Вопрос второй?\nОтвет на второй вопрос.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MeraMutedText
-                )
-
-                Spacer(modifier = Modifier.height(14.dp))
-
-                OutlinedButton(
-                    onClick = onOpenFaq,
-                    shape = RoundedCornerShape(24.dp),
-                    border = BorderStroke(1.dp, MeraForestGreen.copy(alpha = 0.45f)),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(
-                        text = "Другие вопросы",
                         color = MeraDarkText,
                         fontWeight = FontWeight.Medium
                     )

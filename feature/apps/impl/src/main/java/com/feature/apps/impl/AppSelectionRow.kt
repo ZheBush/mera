@@ -28,6 +28,7 @@ fun AppSelectionRow(
     item: AppConfig,
     onCheckedChange: (Boolean) -> Unit
 ) {
+    // TODO(add apps icons)
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = if (item.isSelected) MeraSageCard.copy(alpha = 0.65f) else MaterialTheme.colorScheme.surface,

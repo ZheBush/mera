@@ -98,17 +98,9 @@ fun MechanicsScreen(
         MechanicCard(
             icon = Icons.Outlined.Info, // TODO(change icon)
             title = "Пауза в ленте",
-            subtitle = "После коротких видео лента ждёт вашего решения.",
+            subtitle = "Функция находится в разработке",
             checked = false,
             onCheckedChange = onToggleFeedPause,
-            footer = {
-                StepperRow(
-                    label = "Видео между паузами",
-                    valueText = "Функция находится в разработке",
-                    onDecrement = { onChangeVideosBetweenPauses(-1) },
-                    onIncrement = { onChangeVideosBetweenPauses(1) }
-                )
-            }
         )
     }
 }
