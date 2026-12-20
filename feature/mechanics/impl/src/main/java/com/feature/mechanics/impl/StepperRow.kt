@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.mera.common.theme.MeraCreamBackground
 import com.mera.common.theme.MeraDarkText
 import com.mera.common.theme.MeraForestGreen
 import com.mera.common.theme.MeraMutedText
@@ -76,11 +77,9 @@ fun MeraSwitch(
         checked = checked,
         onCheckedChange = onCheckedChange,
         colors = SwitchDefaults.colors(
-            checkedThumbColor = Color.White,
-            checkedTrackColor = MeraForestGreen,
-            uncheckedThumbColor = Color.White,
-            uncheckedTrackColor = MeraOutline,
-            uncheckedBorderColor = Color.Transparent
+            uncheckedBorderColor = MeraMutedText,
+            uncheckedTrackColor = MeraCreamBackground,
+            uncheckedThumbColor = MeraMutedText
         )
     )
 }

@@ -11,6 +11,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchColors
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -18,7 +20,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.mera.common.theme.MeraCreamBackground
 import com.mera.common.theme.MeraDarkText
+import com.mera.common.theme.MeraForestGreen
 import com.mera.common.theme.MeraMutedText
 import com.mera.common.theme.MeraSageCard
 import com.mera.model.AppConfig
@@ -59,7 +63,12 @@ fun AppSelectionRow(
             Spacer(modifier = Modifier.width(12.dp))
             Switch(
                 checked = item.isSelected,
-                onCheckedChange = onCheckedChange
+                onCheckedChange = onCheckedChange,
+                colors = SwitchDefaults.colors(
+                    uncheckedBorderColor = MeraMutedText,
+                    uncheckedTrackColor = MeraCreamBackground,
+                    uncheckedThumbColor = MeraMutedText
+                )
             )
         }
     }
