@@ -27,6 +27,16 @@ class AppConfigRepositoryImpl @Inject constructor(
     @Volatile
     private var isSeeded = false
 
+    override fun observeAllApps(): Flow<List<AppConfig>> =
+        flow {
+            ensureSeeded()
+            emitAll(
+                appConfigDao.observeAllApps().map { entities ->
+                    entities.map { it.toDomain() }
+                }
+            )
+        }.flowOn(Dispatchers.IO)
+
     override fun observeMonitoredApps(): Flow<List<AppConfig>> =
         flow {
             ensureSeeded()
@@ -62,7 +72,27 @@ class AppConfigRepositoryImpl @Inject constructor(
                     AppConfigEntity(
                         packageName = "com.instagram.android",
                         appName = "Instagram",
-                        isSelected = true
+                        isSelected = false
+                    ),
+                    AppConfigEntity(
+                        packageName = "com.zhiliaoapp.musically",
+                        appName = "TikTok",
+                        isSelected = false
+                    ),
+                    AppConfigEntity(
+                        packageName = "com.google.android.youtube",
+                        appName = "YouTube",
+                        isSelected = false
+                    ),
+                    AppConfigEntity(
+                        packageName = "com.reddit.frontpage",
+                        appName = "Reddit",
+                        isSelected = false
+                    ),
+                    AppConfigEntity(
+                        packageName = "com.vkontakte.android",
+                        appName = "VK",
+                        isSelected = false
                     )
                 )
             )

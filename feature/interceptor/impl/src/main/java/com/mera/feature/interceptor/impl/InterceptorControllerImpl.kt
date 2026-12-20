@@ -34,7 +34,6 @@ import javax.inject.Singleton
 class InterceptorControllerImpl @Inject constructor(
     @ApplicationContext private val context: Context,
     private val onInterceptorPassedUseCase: OnInterceptorPassedUseCase,
-    private val appConfigRepository: AppConfigRepository,
     private val mechanicsConfigRepository: MechanicsConfigRepository
 ) : InterceptorController {
 

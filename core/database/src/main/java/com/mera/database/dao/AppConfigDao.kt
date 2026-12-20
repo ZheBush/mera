@@ -13,6 +13,9 @@ interface AppConfigDao {
     @Query("SELECT * FROM app_configs WHERE packageName = :packageName LIMIT 1")
     suspend fun getAppConfig(packageName: String): AppConfigEntity?
 
+    @Query("SELECT * FROM app_configs ORDER BY appName COLLATE NOCASE ASC")
+    fun observeAllApps(): Flow<List<AppConfigEntity>>
+
     @Query("SELECT * FROM app_configs WHERE isSelected = 1")
     fun observeSelectedApps(): Flow<List<AppConfigEntity>>
 

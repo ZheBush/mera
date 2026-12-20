@@ -1,5 +1,6 @@
 package com.mera.domain.usecase
 
+import android.util.Log
 import com.mera.database.repository.AppConfigRepository
 import com.mera.database.repository.MechanicsConfigRepository
 import com.mera.database.repository.SessionManagerRepository
@@ -12,7 +13,9 @@ class HandleAppLaunchUseCase @Inject constructor(
     private val sessionManagerRepository: SessionManagerRepository
 ) {
     suspend operator fun invoke(packageName: String): AppLaunchActions? {
+        Log.d("app config logger", "123")
         val config = appConfigRepository.getAppConfig(packageName) ?: return null
+        Log.d("app config logger", config.toString())
         if (!config.isSelected) return null
 
         val mechanics = mechanicsConfigRepository.observeConfig()
