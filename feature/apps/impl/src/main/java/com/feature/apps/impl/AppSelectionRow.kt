@@ -25,6 +25,7 @@ import com.mera.common.theme.MeraDarkText
 import com.mera.common.theme.MeraForestGreen
 import com.mera.common.theme.MeraMutedText
 import com.mera.common.theme.MeraSageCard
+import com.mera.common.ui.MeraSwitch
 import com.mera.model.AppConfig
 
 @Composable
@@ -61,15 +62,7 @@ fun AppSelectionRow(
                 )
             }
             Spacer(modifier = Modifier.width(12.dp))
-            Switch(
-                checked = item.isSelected,
-                onCheckedChange = onCheckedChange,
-                colors = SwitchDefaults.colors(
-                    uncheckedBorderColor = MeraMutedText,
-                    uncheckedTrackColor = MeraCreamBackground,
-                    uncheckedThumbColor = MeraMutedText
-                )
-            )
+            MeraSwitch(checked = item.isSelected, onCheckedChange = onCheckedChange)
         }
     }
 }

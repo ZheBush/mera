@@ -67,19 +67,3 @@ fun StepperRow(
         }
     }
 }
-
-@Composable
-fun MeraSwitch(
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit
-) {
-    Switch(
-        checked = checked,
-        onCheckedChange = onCheckedChange,
-        colors = SwitchDefaults.colors(
-            uncheckedBorderColor = MeraMutedText,
-            uncheckedTrackColor = MeraCreamBackground,
-            uncheckedThumbColor = MeraMutedText
-        )
-    )
-}

@@ -41,7 +41,9 @@ import com.mera.common.theme.MeraCreamBackground
 import com.mera.common.theme.MeraDarkText
 import com.mera.common.theme.MeraForestGreen
 import com.mera.common.theme.MeraMutedText
+import com.mera.common.theme.MeraOutline
 import com.mera.common.theme.MeraSageCard
+import com.mera.common.theme.MeraWhiteCard
 
 @Composable
 fun HomeScreen(
@@ -81,9 +83,10 @@ fun HomeScreen(
         }
 
         Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = MeraSageCard,
-            modifier = Modifier.fillMaxWidth()
+            shape = RoundedCornerShape(22.dp),
+            color = MeraWhiteCard,
+            border = BorderStroke(1.dp, MeraOutline),
+            modifier = Modifier.fillMaxWidth().background(MeraCreamBackground)
         ) {
             Column(
                 modifier = Modifier.padding(24.dp),
@@ -139,9 +142,10 @@ fun HomeScreen(
         }
 
         Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = MeraSageCard,
-            modifier = Modifier.fillMaxWidth()
+            shape = RoundedCornerShape(22.dp),
+            color = MeraWhiteCard,
+            border = BorderStroke(1.dp, MeraOutline),
+            modifier = Modifier.fillMaxWidth().background(MeraCreamBackground)
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -196,9 +200,10 @@ fun HomeScreen(
         }
 
         Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = MeraSageCard,
-            modifier = Modifier.fillMaxWidth()
+            shape = RoundedCornerShape(22.dp),
+            color = MeraWhiteCard,
+            border = BorderStroke(1.dp, MeraOutline),
+            modifier = Modifier.fillMaxWidth().background(MeraCreamBackground)
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

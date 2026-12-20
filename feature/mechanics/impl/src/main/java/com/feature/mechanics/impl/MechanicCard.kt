@@ -1,6 +1,7 @@
 package com.feature.mechanics.impl
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,11 +22,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.mera.common.theme.MeraCreamBackground
 import com.mera.common.theme.MeraDarkText
 import com.mera.common.theme.MeraForestGreen
 import com.mera.common.theme.MeraMutedText
 import com.mera.common.theme.MeraOutline
 import com.mera.common.theme.MeraWhiteCard
+import com.mera.common.ui.MeraSwitch
 
 @Composable
 fun MechanicCard(
@@ -40,20 +43,13 @@ fun MechanicCard(
         shape = RoundedCornerShape(22.dp),
         color = MeraWhiteCard,
         border = BorderStroke(1.dp, MeraOutline),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth().background(MeraCreamBackground)
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = MeraForestGreen,
-                    modifier = Modifier.size(20.dp)
-                )
-                Spacer(modifier = Modifier.width(10.dp))
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
@@ -64,7 +60,7 @@ fun MechanicCard(
                 MeraSwitch(checked = checked, onCheckedChange = onCheckedChange)
             }
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             Text(
                 text = subtitle,
