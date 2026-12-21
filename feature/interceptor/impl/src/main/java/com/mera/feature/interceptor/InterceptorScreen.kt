@@ -4,7 +4,9 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -24,6 +26,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -79,7 +82,8 @@ fun InterceptorScreen(
             .fillMaxSize()
             .background(MeraCreamBackground)
             .padding(horizontal = 24.dp, vertical = 20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.SpaceBetween
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -102,121 +106,73 @@ fun InterceptorScreen(
             )
         }
 
-        Spacer(modifier = Modifier.height(48.dp))
-
-        Surface(
-            shape = RoundedCornerShape(12.dp),
-            color = MeraWhiteCard,
-            shadowElevation = 1.dp
-        ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Info, // TODO(change icon)
-                    contentDescription = null,
-                    tint = MeraDarkText,
-                    modifier = Modifier.size(16.dp)
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = appName,
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MeraDarkText
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        Text(
-            text = "Сначала пауза.\nПотом решение.",
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Medium,
-            color = MeraDarkText,
-            textAlign = TextAlign.Center,
-            lineHeight = 36.sp
-        )
-
-        Spacer(modifier = Modifier.height(36.dp))
-
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier.size(196.dp)
-        ) {
-            CircularProgressIndicator(
-                progress = { progress.value },
-                modifier = Modifier.fillMaxSize(),
-                color = MeraForestGreen,
-                trackColor = MeraOutline,
-                strokeWidth = 8.dp
-            )
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    text = remainingSeconds.toString(),
-                    fontSize = 48.sp,
-                    fontWeight = FontWeight.Normal,
-                    color = MeraDarkText
-                )
-                Text(
-                    text = "секунд",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MeraMutedText
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(40.dp))
-
-        Button(
-            onClick = onCancelClick,
-            shape = RoundedCornerShape(28.dp),
-            contentPadding = PaddingValues(vertical = 16.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MeraForestGreen,
-                contentColor = MeraWhiteCard
-            ),
-            modifier = Modifier.fillMaxWidth()
+        Column(
+            verticalArrangement = Arrangement.SpaceAround,
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Отменить открытие",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Medium
+                text = "Сначала пауза\nПотом решение",
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Medium,
+                color = MeraDarkText,
+                textAlign = TextAlign.Center,
+                lineHeight = 28.sp
             )
-        }
 
-        Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(32.dp))
 
-        Surface(
-            shape = RoundedCornerShape(18.dp),
-            color = MeraSageCard.copy(alpha = 0.7f),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Row(
-                modifier = Modifier.padding(14.dp),
-                verticalAlignment = Alignment.CenterVertically
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.size(196.dp)
             ) {
-                Icon(
-                    imageVector = Icons.Outlined.Info, // TODO(change icon)
-                    contentDescription = null,
-                    tint = MeraMutedText,
-                    modifier = Modifier.size(18.dp)
+                CircularProgressIndicator(
+                    progress = { progress.value },
+                    modifier = Modifier.fillMaxSize(),
+                    color = MeraForestGreen,
+                    trackColor = MeraOutline,
+                    strokeWidth = 8.dp
                 )
-                Spacer(modifier = Modifier.width(10.dp))
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        text = remainingSeconds.toString(),
+                        fontSize = 42.sp,
+                        fontWeight = FontWeight.Normal,
+                        color = MeraDarkText
+                    )
+                    Text(
+                        text = "секунд",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MeraMutedText
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(32.dp))
+
+            OutlinedButton(
+                onClick = onCancelClick,
+                shape = RoundedCornerShape(28.dp),
+                contentPadding = PaddingValues(vertical = 16.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MeraCreamBackground,
+                    contentColor = MeraForestGreen
+                ),
+                border = BorderStroke(
+                    width = 1.dp,
+                    color = MeraForestGreen
+                ),
+                modifier = Modifier.fillMaxWidth()
+            ) {
                 Text(
-                    text = "Через $remainingSeconds секунд $appName откроется автоматически, если вы не отмените открытие.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MeraMutedText
+                    text = "Отменить открытие",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Medium
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(14.dp))
-
         Text(
-            text = "Эту паузу показывает Мера, а не $appName.",
+            text = "Эту паузу показывает Мера",
             style = MaterialTheme.typography.bodySmall,
             color = MeraMutedText.copy(alpha = 0.8f),
             textAlign = TextAlign.Center
