@@ -33,11 +33,10 @@ class AppsViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            appConfigRepository.observeAllApps()
-                .collect { apps ->
-                    installedApps.value = apps
-                    isLoading.value = false
-                }
+            installedApps.value = runCatching {
+                installedAppsProvider.loadInstalledTargetApps()
+            }.getOrDefault(emptyList())
+            isLoading.value = false
         }
     }
 
@@ -52,7 +51,8 @@ class AppsViewModel @Inject constructor(
 
         val merged = installed.map { item ->
             val saved = savedByPkg[item.packageName]
-            item.copy(
+            AppConfig(
+                packageName = item.packageName,
                 appName = saved?.appName?.ifBlank { item.appName } ?: item.appName,
                 isSelected = saved?.isSelected ?: false
             )

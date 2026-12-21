@@ -6,6 +6,7 @@ import com.mera.database.entity.AppConfigEntity
 import com.mera.database.mapper.toDomain
 import com.mera.database.mapper.toEntity
 import com.mera.model.AppConfig
+import com.mera.model.TargetApps
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
@@ -67,35 +68,10 @@ class AppConfigRepositoryImpl @Inject constructor(
         if (isSeeded) return
         seedLock.withLock {
             if (isSeeded) return
-            appConfigDao.insertIfAbsent(
-                listOf(
-                    AppConfigEntity(
-                        packageName = "com.instagram.android",
-                        appName = "Instagram",
-                        isSelected = false
-                    ),
-                    AppConfigEntity(
-                        packageName = "com.zhiliaoapp.musically",
-                        appName = "TikTok",
-                        isSelected = false
-                    ),
-                    AppConfigEntity(
-                        packageName = "com.google.android.youtube",
-                        appName = "YouTube",
-                        isSelected = false
-                    ),
-                    AppConfigEntity(
-                        packageName = "com.reddit.frontpage",
-                        appName = "Reddit",
-                        isSelected = false
-                    ),
-                    AppConfigEntity(
-                        packageName = "com.vkontakte.android",
-                        appName = "VK",
-                        isSelected = false
-                    )
-                )
-            )
+            val apps = TargetApps.list.map { app ->
+                app.toEntity()
+            }
+            appConfigDao.insertIfAbsent(apps)
             isSeeded = true
         }
     }
