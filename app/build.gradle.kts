@@ -72,4 +72,5 @@ dependencies {
     implementation(project(":feature:grayscale:impl"))
     implementation(project(":core:accessibility"))
     implementation(project(":core:common"))
+    implementation(project(":core:ui"))
 }

@@ -22,7 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.feature.apps.api.AppsUiState
-import com.mera.common.theme.MeraMutedText
+import com.mera.ui.theme.MeraMutedText
 import com.mera.model.AppConfig
 
 @Composable

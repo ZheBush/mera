@@ -49,5 +49,6 @@ dependencies {
     implementation(project(":core:database"))
     implementation(project(":core:common"))
     implementation(project(":core:model"))
+    implementation(project(":core:ui"))
     implementation(project(":feature:mechanics:api"))
 }

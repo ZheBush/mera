@@ -13,10 +13,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.mera.common.theme.MeraCreamBackground
-import com.mera.common.theme.MeraForestGreen
-import com.mera.common.theme.MeraMutedText
-import com.mera.common.theme.MeraWhiteCard
+import com.mera.ui.theme.MeraCreamBackground
+import com.mera.ui.theme.MeraForestGreen
+import com.mera.ui.theme.MeraMutedText
+import com.mera.ui.theme.MeraWhiteCard
 import com.mera.model.analytics.AnalyticsRange
 
 @Composable

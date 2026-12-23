@@ -8,31 +8,25 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.mera.common.theme.MeraCreamBackground
-import com.mera.common.theme.MeraDarkText
-import com.mera.common.theme.MeraForestGreen
-import com.mera.common.theme.MeraMutedText
-import com.mera.common.theme.MeraOutline
-import com.mera.common.theme.MeraWhiteCard
-import com.mera.common.ui.MeraSwitch
+import com.mera.ui.theme.MeraCreamBackground
+import com.mera.ui.theme.MeraDarkText
+import com.mera.ui.theme.MeraMutedText
+import com.mera.ui.theme.MeraOutline
+import com.mera.ui.theme.MeraWhiteCard
+import com.mera.ui.ui.MeraSwitch
 
 @Composable
 fun MechanicCard(
-    icon: ImageVector,
     title: String,
     subtitle: String,
     checked: Boolean,

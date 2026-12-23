@@ -3,34 +3,20 @@ package com.feature.mechanics.impl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.KeyboardArrowDown
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.feature.mechanics.api.MechanicsUiState
-import com.mera.common.theme.MeraCreamBackground
-import com.mera.common.theme.MeraDarkText
-import com.mera.common.theme.MeraForestGreen
-import com.mera.common.theme.MeraMutedText
-import com.mera.common.theme.MeraSageCard
+import com.mera.ui.theme.MeraCreamBackground
+import com.mera.ui.theme.MeraDarkText
+import com.mera.ui.theme.MeraMutedText
 
 @Composable
 fun MechanicsScreen(
@@ -64,7 +50,6 @@ fun MechanicsScreen(
         )
 
         MechanicCard(
-            icon = Icons.Outlined.Info, // TODO(change icon)
             title = "Пауза перед открытием",
             subtitle = "Перед входом появляется пауза и кнопка «Отменить».",
             checked = state.config.isInterceptorEnabled,
@@ -80,7 +65,6 @@ fun MechanicsScreen(
         )
 
         MechanicCard(
-            icon = Icons.Outlined.Info, // TODO(change icon)
             title = "Секундомер",
             subtitle = "Время показывается в шторке уведомлений.",
             checked = state.config.isTimerEnabled,
@@ -88,7 +72,6 @@ fun MechanicsScreen(
         )
 
         MechanicCard(
-            icon = Icons.Outlined.Info, // TODO(change icon)
             title = "Чёрно-белый режим",
             subtitle = "Приложение показывается без цвета.",
             checked = state.config.isGrayscaleEnabled,
@@ -96,7 +79,6 @@ fun MechanicsScreen(
         )
 
         MechanicCard(
-            icon = Icons.Outlined.Info, // TODO(change icon)
             title = "Пауза в ленте",
             subtitle = "Функция находится в разработке",
             checked = false,

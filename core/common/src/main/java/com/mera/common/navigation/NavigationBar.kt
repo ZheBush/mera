@@ -7,9 +7,9 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import com.mera.common.theme.MeraForestGreen
-import com.mera.common.theme.MeraMutedText
-import com.mera.common.theme.MeraSageCard
+import com.mera.ui.theme.MeraForestGreen
+import com.mera.ui.theme.MeraMutedText
+import com.mera.ui.theme.MeraSageCard
 
 @Composable
 fun NavigationBar(items: List<NavItem>) {

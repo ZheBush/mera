@@ -13,10 +13,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import com.mera.common.theme.MeraDarkText
-import com.mera.common.theme.MeraForestGreen
-import com.mera.common.theme.MeraMutedText
-import com.mera.common.theme.MeraSageCard
+import com.mera.ui.theme.MeraDarkText
+import com.mera.ui.theme.MeraForestGreen
+import com.mera.ui.theme.MeraMutedText
+import com.mera.ui.theme.MeraSageCard
 
 @Composable
 fun AppBreakdownRow(

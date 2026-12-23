@@ -1,7 +1,6 @@
 package com.mera.feature.analytics.impl
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,10 +17,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.mera.common.theme.MeraDarkText
-import com.mera.common.theme.MeraForestGreen
-import com.mera.common.theme.MeraMutedText
-import com.mera.common.theme.MeraSageCard
+import com.mera.ui.theme.MeraDarkText
+import com.mera.ui.theme.MeraForestGreen
+import com.mera.ui.theme.MeraMutedText
+import com.mera.ui.theme.MeraSageCard
 import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale

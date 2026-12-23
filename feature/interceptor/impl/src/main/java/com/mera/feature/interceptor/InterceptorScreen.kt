@@ -2,7 +2,6 @@ package com.mera.feature.interceptor
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -21,36 +20,27 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mera.common.theme.MeraCreamBackground
-import com.mera.common.theme.MeraDarkText
-import com.mera.common.theme.MeraForestGreen
-import com.mera.common.theme.MeraMutedText
-import com.mera.common.theme.MeraOutline
-import com.mera.common.theme.MeraSageCard
-import com.mera.common.theme.MeraWhiteCard
-import kotlinx.coroutines.delay
+import com.mera.ui.theme.MeraCreamBackground
+import com.mera.ui.theme.MeraDarkText
+import com.mera.ui.theme.MeraForestGreen
+import com.mera.ui.theme.MeraMutedText
+import com.mera.ui.theme.MeraOutline
 import kotlin.math.ceil
-import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun InterceptorScreen(

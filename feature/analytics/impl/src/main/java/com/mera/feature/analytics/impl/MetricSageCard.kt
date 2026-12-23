@@ -15,11 +15,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mera.common.theme.MeraCreamBackground
-import com.mera.common.theme.MeraDarkText
-import com.mera.common.theme.MeraForestGreen
-import com.mera.common.theme.MeraMutedText
-import com.mera.common.theme.MeraSageCard
+import com.mera.ui.theme.MeraCreamBackground
+import com.mera.ui.theme.MeraDarkText
+import com.mera.ui.theme.MeraForestGreen
+import com.mera.ui.theme.MeraMutedText
 
 
 @Composable

@@ -1,8 +1,5 @@
 package com.mera.feature.home.impl
 
-import android.content.Intent
-import android.net.Uri
-import android.provider.Settings
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -22,8 +19,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material3.Button
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -33,17 +28,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.mera.common.theme.MeraCreamBackground
-import com.mera.common.theme.MeraDarkText
-import com.mera.common.theme.MeraForestGreen
-import com.mera.common.theme.MeraMutedText
-import com.mera.common.theme.MeraOutline
-import com.mera.common.theme.MeraSageCard
-import com.mera.common.theme.MeraWhiteCard
+import com.mera.ui.theme.MeraCreamBackground
+import com.mera.ui.theme.MeraDarkText
+import com.mera.ui.theme.MeraForestGreen
+import com.mera.ui.theme.MeraMutedText
+import com.mera.ui.theme.MeraOutline
+import com.mera.ui.theme.MeraWhiteCard
+import com.mera.ui.R as R
 
 @Composable
 fun HomeScreen(
@@ -68,8 +63,8 @@ fun HomeScreen(
             modifier = Modifier.padding(top = 4.dp)
         ) {
             Icon(
-                imageVector = Icons.Outlined.Info, // TODO(add app icon)
-                contentDescription = null,
+                painter = painterResource(id = R.drawable.main_icon),
+                contentDescription = "Мера",
                 tint = MeraForestGreen,
                 modifier = Modifier.size(22.dp)
             )

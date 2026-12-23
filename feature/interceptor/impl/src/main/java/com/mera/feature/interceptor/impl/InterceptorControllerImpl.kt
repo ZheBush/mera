@@ -12,7 +12,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.mera.common.InterceptorPrefs
-import com.mera.common.theme.MeraTheme
+import com.mera.ui.theme.MeraTheme
 import com.mera.database.repository.AnalyticsRepository
 import com.mera.database.repository.AppConfigRepository
 import com.mera.database.repository.MechanicsConfigRepository
