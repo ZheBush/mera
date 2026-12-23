@@ -25,4 +25,6 @@ android {
 
 dependencies {
     api(libs.androidx.navigation.compose)
+    api(project(":core:model"))
+    api(project(":core:database"))
 }

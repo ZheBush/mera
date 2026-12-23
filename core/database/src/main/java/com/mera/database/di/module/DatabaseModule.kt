@@ -6,6 +6,7 @@ import com.mera.database.MechanicsSeedCallback
 import com.mera.database.dao.AppConfigDao
 import com.mera.database.dao.AppStateDao
 import com.mera.database.dao.MechanicsConfigDao
+import com.mera.database.dao.SessionLogDao
 import com.mera.database.di.AppDatabase
 import dagger.Module
 import dagger.Provides
@@ -49,5 +50,11 @@ object DatabaseModule {
     @Singleton
     fun provideMechanicsConfigDao(db: AppDatabase): MechanicsConfigDao {
         return db.mechanicsConfigDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideSessionLogDao(db: AppDatabase): SessionLogDao {
+        return db.sessionLogDao()
     }
 }
