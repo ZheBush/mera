@@ -1,5 +1,6 @@
 package com.mera.database.impl
 
+import android.util.Log
 import com.mera.database.dao.SessionLogDao
 import com.mera.database.mapper.toEntity
 import com.mera.database.repository.AnalyticsRepository
@@ -25,7 +26,10 @@ class AnalyticsRepositoryImpl @Inject constructor(
 
     override suspend fun recordSession(log: SessionLog) = withContext(Dispatchers.IO) {
         if (log.durationMs < 1_000L && !log.wasCanceledOnInterceptor) return@withContext
-        sessionLogDao.insert(log.toEntity())
+        val entity = log.toEntity()
+        Log.d("analytics logger", "entity to insert: $entity")
+        sessionLogDao.insert(entity)
+        Log.d("analytics logger", "last logs after insert: ${sessionLogDao.debugLastLogs()}")
     }
 
     override fun observeSummary(range: AnalyticsRange): Flow<AnalyticsSummary> {
@@ -40,7 +44,12 @@ class AnalyticsRepositoryImpl @Inject constructor(
             appConfigRepository.observeAllApps()
         ) { byAppRaw, dailyRaw, canceledCount, configs ->
             val namesByPkg = configs.associate { it.packageName to it.appName }
+            Log.d("analytics logger", "byAppRaw: ${byAppRaw}")
+            Log.d("analytics logger", "dailyRaw: ${dailyRaw}")
+            Log.d("analytics logger", "canceledCount: ${canceledCount}")
+            Log.d("analytics logger", "configs: ${configs}")
             val byApp = byAppRaw.map { tuple ->
+                Log.d("analytics logger", "sessions count in repo impl: ${tuple.sessionsCount}")
                 AppUsageSummary(
                     packageName = tuple.packageName,
                     appName = namesByPkg[tuple.packageName]?.ifBlank { null } ?: tuple.appName,

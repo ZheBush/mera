@@ -11,6 +11,9 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface SessionLogDao {
 
+    @Query("SELECT * FROM session_logs ORDER BY id DESC LIMIT 10")
+    suspend fun debugLastLogs(): List<SessionLogEntity>
+
     @Insert
     suspend fun insert(entity: SessionLogEntity)
 

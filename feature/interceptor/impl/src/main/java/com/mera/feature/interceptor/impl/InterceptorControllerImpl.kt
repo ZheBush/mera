@@ -13,6 +13,7 @@ import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.mera.common.InterceptorPrefs
 import com.mera.common.theme.MeraTheme
+import com.mera.database.repository.AnalyticsRepository
 import com.mera.database.repository.AppConfigRepository
 import com.mera.database.repository.MechanicsConfigRepository
 import com.mera.domain.controller.InterceptorController
@@ -20,6 +21,7 @@ import com.mera.domain.usecase.interceptor.OnInterceptorPassedUseCase
 import com.mera.feature.interceptor.InterceptorScreen
 import com.mera.feature.interceptor.api.InterceptorState
 import com.mera.model.MechanicsConfig
+import com.mera.model.analytics.SessionLog
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -27,6 +29,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -34,11 +37,12 @@ import javax.inject.Singleton
 class InterceptorControllerImpl @Inject constructor(
     @ApplicationContext private val context: Context,
     private val onInterceptorPassedUseCase: OnInterceptorPassedUseCase,
-    private val mechanicsConfigRepository: MechanicsConfigRepository
+    private val mechanicsConfigRepository: MechanicsConfigRepository,
+    private val appConfigRepository: AppConfigRepository,
+    private val analyticsRepository: AnalyticsRepository
 ) : InterceptorController {
 
-    private val windowManager =
-        context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+    private val windowManager = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
 
     private val exceptionHandler = CoroutineExceptionHandler { _, throwable ->
         Log.e(TAG, "Error in controllerScope", throwable)
@@ -102,6 +106,22 @@ class InterceptorControllerImpl @Inject constructor(
                             triggerKey = key,
                             totalSeconds = duration,
                             onCancelClick = {
+                                val todayEpochDay = LocalDate.now().toEpochDay()
+                                Log.d("analytics logger", "$todayEpochDay")
+                                controllerScope.launch {
+                                    val appName = appConfigRepository.getAppConfig(currentPkg)?.appName ?: currentPkg
+                                    Log.d("analytics logger", "session log in interceptor controller: ${appName}, ${currentPkg}}")
+                                    analyticsRepository.recordSession(
+                                        SessionLog(
+                                            packageName = currentPkg,
+                                            appName = appName,
+                                            startedAtEpochMs = System.currentTimeMillis(),
+                                            durationMs = 0L,
+                                            dayEpochDay = todayEpochDay,
+                                            wasCanceledOnInterceptor = true
+                                        )
+                                    )
+                                }
                                 dismiss()
                                 goHome()
                             },

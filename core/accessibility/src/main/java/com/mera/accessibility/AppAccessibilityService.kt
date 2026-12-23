@@ -102,6 +102,7 @@ class AppAccessibilityService : AccessibilityService() {
         transitionJob = serviceScope.launch {
             transitionMutex.withLock {
                 if (previousPackage != null) {
+                    Log.d("analytics logger", "stop timer in accessibility service if previous package != null")
                     handleAppExitUseCase()
                     stopTimerUseCase()
                     setGrayscaleUseCase(false)
@@ -147,6 +148,7 @@ class AppAccessibilityService : AccessibilityService() {
         activeInterceptedPackage = null
         serviceScope.launch(Dispatchers.Main.immediate) {
             dismissInterceptorUseCase()
+            Log.d("analytics logger", "stop timer in accessibility service if stop active controls")
             stopTimerUseCase()
             setGrayscaleUseCase(false)
         }

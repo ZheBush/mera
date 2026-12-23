@@ -1,5 +1,6 @@
 package com.mera.feature.analytics.impl
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mera.database.repository.AnalyticsRepository
@@ -31,6 +32,8 @@ class AnalyticsViewModel @Inject constructor(
                 analyticsRepository.observeSummary(selectedRange),
                 sessionTimerRepository.activeSession
             ) { summary, session ->
+                Log.d("analytics logger", "canceled count: ${summary.canceledCount}")
+                Log.d("analytics logger", "sessions count: ${summary.sessionsCount}")
                 AnalyticsUiState(
                     range = selectedRange,
                     summary = summary,
