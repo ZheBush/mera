@@ -224,21 +224,6 @@ fun HomeScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MeraMutedText
                 )
-
-                Spacer(modifier = Modifier.height(14.dp))
-
-                OutlinedButton(
-                    onClick = onOpenMethodsInfo,
-                    shape = RoundedCornerShape(24.dp),
-                    border = BorderStroke(1.dp, MeraForestGreen.copy(alpha = 0.45f)),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(
-                        text = "Подробнее о методах",
-                        color = MeraDarkText,
-                        fontWeight = FontWeight.Medium
-                    )
-                }
             }
         }
     }
