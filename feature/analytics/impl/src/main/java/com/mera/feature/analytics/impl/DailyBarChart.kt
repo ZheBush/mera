@@ -1,6 +1,7 @@
 package com.mera.feature.analytics.impl
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,9 +31,12 @@ fun DailyBarChart(
     dailyTotalsMs: List<Pair<Long, Long>>,
     modifier: Modifier = Modifier
 ) {
-    if (dailyTotalsMs.isEmpty()) return
+    val today = LocalDate.now()
+    val weekDays = (6L downTo 0L).map { offset -> today.minusDays(offset).toEpochDay() }
+    val totalsByDay = dailyTotalsMs.toMap()
+    val weeklyTotals = weekDays.map { day -> day to (totalsByDay[day] ?: 0L) }
 
-    val maxMinutes = dailyTotalsMs
+    val maxMinutes = weeklyTotals
         .maxOfOrNull { it.second / 60_000L }
         ?.coerceAtLeast(1L) ?: 1L
 
@@ -41,10 +45,10 @@ fun DailyBarChart(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.Bottom
     ) {
-        dailyTotalsMs.forEachIndexed { index, (epochDay, durationMs) ->
+        weeklyTotals.forEachIndexed { index, (epochDay, durationMs) ->
             val minutes = durationMs / 60_000L
             val fraction = (minutes.toFloat() / maxMinutes.toFloat()).coerceIn(0.08f, 1f)
-            val isToday = index == dailyTotalsMs.lastIndex
+            val isToday = index == weeklyTotals.lastIndex
             val dayLabel = LocalDate.ofEpochDay(epochDay)
                 .dayOfWeek
                 .getDisplayName(TextStyle.SHORT, Locale("ru"))

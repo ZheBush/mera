@@ -12,7 +12,6 @@ fun AnalyticsRoute(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     AnalyticsScreen(
-        state = state,
-        onSelectRange = viewModel::selectRange
+        state = state
     )
 }

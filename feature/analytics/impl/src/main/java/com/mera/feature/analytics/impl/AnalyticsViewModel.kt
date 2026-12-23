@@ -25,27 +25,20 @@ class AnalyticsViewModel @Inject constructor(
 
     private val range = MutableStateFlow(AnalyticsRange.TODAY)
 
-    @OptIn(ExperimentalCoroutinesApi::class)
-    val uiState: StateFlow<AnalyticsUiState> = range
-        .flatMapLatest { selectedRange ->
-            combine(
-                analyticsRepository.observeSummary(selectedRange),
-                sessionTimerRepository.activeSession
-            ) { summary, session ->
-                Log.d("analytics logger", "canceled count: ${summary.canceledCount}")
-                Log.d("analytics logger", "sessions count: ${summary.sessionsCount}")
-                AnalyticsUiState(
-                    range = selectedRange,
-                    summary = summary,
-                    activeSession = session
-                )
-            }
-        }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = AnalyticsUiState()
+    val uiState: StateFlow<AnalyticsUiState> = combine(
+        analyticsRepository.observeSummary(AnalyticsRange.WEEK),
+        sessionTimerRepository.activeSession
+    ) { summary, activeSession ->
+        AnalyticsUiState(
+            range = AnalyticsRange.WEEK,
+            summary = summary,
+            activeSession = activeSession
         )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = AnalyticsUiState(range = AnalyticsRange.WEEK)
+    )
 
     fun selectRange(newRange: AnalyticsRange) {
         range.value = newRange

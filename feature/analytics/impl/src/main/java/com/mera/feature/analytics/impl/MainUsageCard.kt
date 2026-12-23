@@ -1,5 +1,6 @@
 package com.mera.feature.analytics.impl
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mera.common.formatDurationRu
+import com.mera.common.theme.MeraCreamBackground
 import com.mera.common.theme.MeraDarkText
 import com.mera.common.theme.MeraForestGreen
 import com.mera.common.theme.MeraMutedText
@@ -33,47 +35,22 @@ fun MainUsageCard(
 ) {
     Surface(
         shape = RoundedCornerShape(24.dp),
-        color = MeraWhiteCard,
+        color = MeraCreamBackground,
+        border = BorderStroke(
+            width = 1.dp,
+            color = MeraForestGreen
+        ),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Top
-            ) {
-                Column {
-                    Text(
-                        text = "В выбранных приложениях",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MeraMutedText
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(
-                        text = formatDurationRu(summary.totalDurationMs),
-                        style = MaterialTheme.typography.displaySmall.copy(
-                            fontFamily = FontFamily.Serif,
-                            fontSize = 34.sp,
-                            color = MeraDarkText
-                        )
-                    )
-                }
-
-                if (summary.canceledCount > 0) {
-                    Surface(
-                        shape = RoundedCornerShape(12.dp),
-                        color = MeraSageCard
-                    ) {
-                        Text(
-                            text = "−${summary.canceledCount} вх.",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MeraForestGreen,
-                            fontWeight = FontWeight.Medium,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                        )
-                    }
-                }
-            }
+            Text(
+                text = formatDurationRu(summary.totalDurationMs),
+                style = MaterialTheme.typography.displaySmall.copy(
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 34.sp,
+                    color = MeraDarkText
+                )
+            )
 
             Spacer(modifier = Modifier.height(22.dp))
 

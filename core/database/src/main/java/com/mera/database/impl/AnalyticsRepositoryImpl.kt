@@ -35,7 +35,7 @@ class AnalyticsRepositoryImpl @Inject constructor(
     override fun observeSummary(range: AnalyticsRange): Flow<AnalyticsSummary> {
         val today = LocalDate.now()
         val toDay = today.toEpochDay()
-        val fromDay = today.minusDays((range.days - 1).toLong()).toEpochDay()
+        val fromDay = today.minusDays(6L).toEpochDay()
 
         return combine(
             sessionLogDao.observeUsageByApp(fromDay, toDay),
@@ -44,12 +44,7 @@ class AnalyticsRepositoryImpl @Inject constructor(
             appConfigRepository.observeAllApps()
         ) { byAppRaw, dailyRaw, canceledCount, configs ->
             val namesByPkg = configs.associate { it.packageName to it.appName }
-            Log.d("analytics logger", "byAppRaw: ${byAppRaw}")
-            Log.d("analytics logger", "dailyRaw: ${dailyRaw}")
-            Log.d("analytics logger", "canceledCount: ${canceledCount}")
-            Log.d("analytics logger", "configs: ${configs}")
             val byApp = byAppRaw.map { tuple ->
-                Log.d("analytics logger", "sessions count in repo impl: ${tuple.sessionsCount}")
                 AppUsageSummary(
                     packageName = tuple.packageName,
                     appName = namesByPkg[tuple.packageName]?.ifBlank { null } ?: tuple.appName,

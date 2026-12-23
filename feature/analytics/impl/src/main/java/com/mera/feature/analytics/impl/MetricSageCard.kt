@@ -1,5 +1,6 @@
 package com.mera.feature.analytics.impl
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -14,9 +15,12 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.mera.common.theme.MeraCreamBackground
 import com.mera.common.theme.MeraDarkText
+import com.mera.common.theme.MeraForestGreen
 import com.mera.common.theme.MeraMutedText
 import com.mera.common.theme.MeraSageCard
+
 
 @Composable
 fun MetricSageCard(
@@ -27,7 +31,11 @@ fun MetricSageCard(
 ) {
     Surface(
         shape = RoundedCornerShape(20.dp),
-        color = MeraSageCard,
+        color = MeraCreamBackground,
+        border = BorderStroke(
+            width = 1.dp,
+            color = MeraForestGreen
+        ),
         modifier = modifier
     ) {
         Column(modifier = Modifier.padding(16.dp)) {

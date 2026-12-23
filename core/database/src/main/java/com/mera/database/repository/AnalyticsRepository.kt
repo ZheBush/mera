@@ -7,5 +7,5 @@ import kotlinx.coroutines.flow.Flow
 
 interface AnalyticsRepository {
     suspend fun recordSession(log: SessionLog)
-    fun observeSummary(range: AnalyticsRange): Flow<AnalyticsSummary>
+    fun observeSummary(range: AnalyticsRange = AnalyticsRange.WEEK): Flow<AnalyticsSummary>
 }

@@ -1,10 +1,8 @@
 package com.mera.feature.analytics.impl
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -16,9 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material3.Icon
@@ -38,19 +34,21 @@ import com.mera.common.theme.MeraCreamBackground
 import com.mera.common.theme.MeraDarkText
 import com.mera.common.theme.MeraForestGreen
 import com.mera.common.theme.MeraMutedText
-import com.mera.common.theme.MeraOutline
-import com.mera.common.theme.MeraSageCard
 import com.mera.common.theme.MeraWhiteCard
 import com.mera.feature.analytics.api.AnalyticsUiState
 import com.mera.model.analytics.AnalyticsRange
+import java.time.LocalDate
 
 @Composable
 fun AnalyticsScreen(
     state: AnalyticsUiState,
-    onSelectRange: (AnalyticsRange) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val summary = state.summary
+    val today = LocalDate.now()
+    val weekDays = (6L downTo 0L).map { offset -> today.minusDays(offset).toEpochDay() }
+    val totalsByDay = summary.dailyTotalsMs.toMap()
+    val weeklyDailyTotals = weekDays.map { day -> day to (totalsByDay[day] ?: 0L) }
 
     LazyColumn(
         modifier = modifier
@@ -61,7 +59,7 @@ fun AnalyticsScreen(
     ) {
         item {
             Text(
-                text = "Ваше внимание",
+                text = "Аналитика",
                 style = MaterialTheme.typography.headlineLarge.copy(
                     fontFamily = FontFamily.Serif,
                     fontSize = 32.sp,
@@ -72,44 +70,13 @@ fun AnalyticsScreen(
         }
 
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .clickable { /* TODO: открыть выбор дат */ }
-                        .padding(vertical = 4.dp)
-                ) {
-                    Text(
-                        text = if (state.range == AnalyticsRange.WEEK) "Последние 7 дней" else "Сегодня",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MeraDarkText
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Icon(
-                        imageVector = Icons.Outlined.KeyboardArrowDown,
-                        contentDescription = null,
-                        tint = MeraForestGreen,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-
-                RangeSegmentedControl(
-                    selected = state.range,
-                    onSelect = onSelectRange
-                )
-            }
-        }
-
-        item {
             MainUsageCard(
-                summary = summary,
-                previousPeriodLabel = if (summary.totalDurationMs > 0L) "прошлая неделя: —" else "пока нет данных за прошлый период"
+                summary = summary.copy(dailyTotalsMs = weeklyDailyTotals),
+                previousPeriodLabel = if (summary.totalDurationMs > 0L) {
+                    "прошлая неделя: —"
+                } else {
+                    "пока нет данных за прошлый период"
+                }
             )
         }
 
