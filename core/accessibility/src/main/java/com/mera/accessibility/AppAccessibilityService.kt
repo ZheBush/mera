@@ -63,7 +63,11 @@ class AppAccessibilityService : AccessibilityService() {
         "android",
         "com.android.launcher",
         "com.android.launcher3",
-        "com.google.android.apps.nexuslauncher"
+        "com.google.android.apps.nexuslauncher",
+        "com.google.android.inputmethod.latin",
+        "com.google.android.googlequicksearchbox",
+        "com.samsung.android.honeyboard",
+        "com.google.android.gms"
     )
 
     override fun onServiceConnected() {
@@ -85,6 +89,14 @@ class AppAccessibilityService : AccessibilityService() {
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
+        Log.d("accessibility_pkg", "pkg=$packageName cls=${event.className}")
+        val className = event.className?.toString().orEmpty()
+        if (className == "android.inputmethodservice.SoftInputWindow" ||
+            className.contains("InputMethod", ignoreCase = true)
+        ) {
+            return
+        }
+
         if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
 
         val packageName = event.packageName?.toString() ?: return
